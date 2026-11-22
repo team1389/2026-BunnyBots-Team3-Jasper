@@ -85,8 +85,8 @@ public class PivotSubsystem extends SubsystemBase {
         // YAMS pivot configuration
         PivotConfig pivotConfig = new PivotConfig()
             .withHardLimits(
-                Degrees.of(102),
-                Degrees.of(-102)
+                Degrees.of(-102),
+                Degrees.of(47)
             )
             .withTelemetry(
                 "Pivot",
