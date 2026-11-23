@@ -68,7 +68,7 @@ public class PivotSubsystem extends SubsystemBase {
                 )
                 .withMomentOfInertia(
                     Meters.of(0.161),
-                    Kilograms.of(30)
+                    Kilograms.of(4.4878)
                 )
                 //.withMomentOfInertia(266.12108 + 6.077892e-4)
                 .withIdleMode(
