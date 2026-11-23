@@ -14,7 +14,7 @@ package frc.robot;
  */
 public final class Constants {
 
-  public static final int intakeCanID = 12;
+  public static final int intakeCanID = 2;
 
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
