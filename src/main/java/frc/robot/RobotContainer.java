@@ -45,11 +45,12 @@ public class RobotContainer {
    */
   private void configureBindings() {
     //Pivot bindings
-    manipController.a().onTrue(new PivotCmd(pivotSubsystem, -18));
-    manipController.b().onTrue(new PivotCmd(pivotSubsystem, 18));
-    manipController.y().onTrue(new PivotCmd(pivotSubsystem, 47));
-    pivotSubsystem.setDefaultCommand(
-        new ManualPivotCmd(pivotSubsystem, () -> manipController.getLeftY()));
+    //if wanted, to the specific angles given if we want to go automatically.
+    //manipController.a().onTrue(new PivotCmd(pivotSubsystem, -18));
+    //manipController.b().onTrue(new PivotCmd(pivotSubsystem, 18));
+    //manipController.y().onTrue(new PivotCmd(pivotSubsystem, 47));
+    manipController.povUp().whileTrue(new ManuelPivotCmd(pivotSubsystem, ()-> 1);
+    manipController.povDown().whileTrue(new ManuelPivotCmd(pivotSubsystem, ()-> -1);
   }
 
   /**
