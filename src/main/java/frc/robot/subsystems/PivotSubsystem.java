@@ -120,8 +120,8 @@ public class PivotSubsystem extends SubsystemBase {
         return pivot.isNear(angle,Degrees.of(1)).getAsBoolean();
     }
 
-    public void setSpeed(Supplier<Double> speed){
-        pivotMotor1.set(speed.get());
+    public void setSpeed(double speed){
+        pivotMotor1.set(speed);
     }
 
     @Override

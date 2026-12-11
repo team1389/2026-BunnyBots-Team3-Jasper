@@ -49,8 +49,8 @@ public class RobotContainer {
     //manipController.a().onTrue(new PivotCmd(pivotSubsystem, -18));
     //manipController.b().onTrue(new PivotCmd(pivotSubsystem, 18));
     //manipController.y().onTrue(new PivotCmd(pivotSubsystem, 47));
-    manipController.povUp().whileTrue(new ManuelPivotCmd(pivotSubsystem, ()-> 1);
-    manipController.povDown().whileTrue(new ManuelPivotCmd(pivotSubsystem, ()-> -1);
+    manipController.povUp().whileTrue(new ManualPivotCmd(pivotSubsystem, 1));
+    manipController.povDown().whileTrue(new ManualPivotCmd(pivotSubsystem, -1));
   }
 
   /**

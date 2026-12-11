@@ -7,9 +7,9 @@ import frc.robot.subsystems.PivotSubsystem;
 
 public class ManualPivotCmd extends Command{
     public PivotSubsystem pivotSubsystem;
-    public Supplier<Double> speed;
+    public double speed;
 
-    public ManualPivotCmd(PivotSubsystem pivotSubsystem, Supplier<Double> speed){
+    public ManualPivotCmd(PivotSubsystem pivotSubsystem, double speed){
         this.pivotSubsystem = pivotSubsystem;
         this.speed = speed;
         addRequirements(pivotSubsystem);
@@ -25,7 +25,7 @@ public class ManualPivotCmd extends Command{
     @Override
     public void end(boolean interrupted){
         //This gets called when the input stops being given.
-        pivotSubsystem.setSpeed(() -> 0.0);
+        pivotSubsystem.setSpeed(0);
     }
     @Override
     public boolean isFinished() {
