@@ -5,7 +5,7 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
-import frc.robot.commands.Autos;
+//import frc.robot.commands.Autos;
 import frc.robot.commands.IntakeCmd;
 import frc.robot.subsystems.IntakeSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -41,9 +41,9 @@ public class RobotContainer {
    * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
    * joysticks}.
    */
-  private void configureBindings() {
-    manipController.rightTrigger().whileTrue(new IntakeCmd(intakeSubsystem, 12));
-    manipController.rightBumper().whileTrue(new IntakeCmd(intakeSubsystem, -12));
+  public void configureBindings() {
+    manipController.rightTrigger().whileTrue(new IntakeCmd(intakeSubsystem, 0.5));
+    manipController.rightBumper().whileTrue(new IntakeCmd(intakeSubsystem, -0.5));
     
   }
 
@@ -53,6 +53,7 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    return Autos.exampleAuto(null);
+    //return Autos.exampleAuto(null);
+    return null;
   }
 }
