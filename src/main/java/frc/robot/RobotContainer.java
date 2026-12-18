@@ -8,6 +8,10 @@ import frc.robot.Constants.OperatorConstants;
 //import frc.robot.commands.Autos;
 import frc.robot.commands.IntakeCmd;
 import frc.robot.subsystems.IntakeSubsystem;
+import frc.robot.commands.Autos;
+import frc.robot.commands.ManualPivotCmd;
+import frc.robot.commands.PivotCmd;
+import frc.robot.subsystems.PivotSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -21,6 +25,8 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   IntakeSubsystem intakeSubsystem = new IntakeSubsystem();
+  private final PivotSubsystem pivotSubsystem = new PivotSubsystem();
+ 
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController manipController =
@@ -45,6 +51,14 @@ public class RobotContainer {
     manipController.rightTrigger().whileTrue(new IntakeCmd(intakeSubsystem, 0.5));
     manipController.rightBumper().whileTrue(new IntakeCmd(intakeSubsystem, -0.5));
     
+  private void configureBindings() {
+    //Pivot bindings
+    //if wanted, to the specific angles given if we want to go automatically.
+    //manipController.a().onTrue(new PivotCmd(pivotSubsystem, -18));
+    //manipController.b().onTrue(new PivotCmd(pivotSubsystem, 18));
+    //manipController.y().onTrue(new PivotCmd(pivotSubsystem, 47));
+    manipController.povUp().whileTrue(new ManualPivotCmd(pivotSubsystem, 1));
+    manipController.povDown().whileTrue(new ManualPivotCmd(pivotSubsystem, -1));
   }
 
   /**
