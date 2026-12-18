@@ -11,8 +11,8 @@ package frc.robot;
  */
 
 public final class Constants {
-  public static final int PivotCanID1 = 0;
-  public static final int PivotCanID2 = 1;
+  public static final int PivotCanID1 = 1;
+  public static final int PivotCanID2 = 2;
 
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
