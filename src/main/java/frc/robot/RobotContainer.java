@@ -5,6 +5,9 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
+//import frc.robot.commands.Autos;
+import frc.robot.commands.IntakeCmd;
+import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.commands.Autos;
 import frc.robot.commands.ManualPivotCmd;
 import frc.robot.commands.PivotCmd;
@@ -21,6 +24,7 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  */
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
+  IntakeSubsystem intakeSubsystem = new IntakeSubsystem();
   private final PivotSubsystem pivotSubsystem = new PivotSubsystem();
  
 
@@ -43,6 +47,10 @@ public class RobotContainer {
    * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
    * joysticks}.
    */
+  public void configureBindings() {
+    manipController.rightTrigger().whileTrue(new IntakeCmd(intakeSubsystem, 0.5));
+    manipController.rightBumper().whileTrue(new IntakeCmd(intakeSubsystem, -0.5));
+    
   private void configureBindings() {
     //Pivot bindings
     //if wanted, to the specific angles given if we want to go automatically.
@@ -59,7 +67,7 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    // An example command will be run in autonomous
-    return Autos.exampleAuto(null);
+    //return Autos.exampleAuto(null);
+    return null;
   }
 }

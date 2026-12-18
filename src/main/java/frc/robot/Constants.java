@@ -11,6 +11,8 @@ package frc.robot;
  */
 
 public final class Constants {
+
+  public static final int intakeCanID = 3;
   public static final int PivotCanID1 = 1;
   public static final int PivotCanID2 = 2;
 
